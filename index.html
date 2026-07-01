@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryVerse - Neon Story Books</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav class="navbar" id="home">
+    <div class="nav-brand">
+      <span class="brand-icon">&#x2730;</span>
+      <span class="brand-text">StoryVerse</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#genres">Genres</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#new-releases">New Releases</a></li>
+      <li><a href="#authors">Authors</a></li>
+      <li><a href="#featured">Featured</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Discover <span class="neon-text">Magical</span> Stories</h1>
+      <p class="hero-subtitle">Dive into worlds of imagination with our curated collection of story books</p>
+      <div class="hero-search">
+        <input type="text" placeholder="Search for stories, authors or genres..." class="search-input" id="searchInput">
+        <button class="search-btn" id="searchBtn">&#x1F50D;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="genres-section" id="genres">
+    <h2 class="section-title">Browse by <span class="neon-text">Genre</span></h2>
+    <div class="genre-tags" id="genreTags">
+      <span class="genre-tag" data-genre="fantasy" style="--tag-color: #00fff7;">Fantasy</span>
+      <span class="genre-tag" data-genre="mystery" style="--tag-color: #ff00ff;">Mystery</span>
+      <span class="genre-tag" data-genre="adventure" style="--tag-color: #39ff14;">Adventure</span>
+      <span class="genre-tag" data-genre="sci-fi" style="--tag-color: #ffe600;">Sci-Fi</span>
+      <span class="genre-tag" data-genre="romance" style="--tag-color: #ff6b6b;">Romance</span>
+      <span class="genre-tag" data-genre="horror" style="--tag-color: #bf00ff;">Horror</span>
+      <span class="genre-tag" data-genre="thriller" style="--tag-color: #ff8c00;">Thriller</span>
+      <span class="genre-tag" data-genre="classics" style="--tag-color: #00ff88;">Classics</span>
+      <span class="genre-tag" data-genre="all" style="--tag-color: #ffffff;">All</span>
+    </div>
+  </section>
+
+  <section class="books-section" id="books">
+    <h2 class="section-title">Popular <span class="neon-text">Story Books</span></h2>
+    <div class="books-grid" id="booksGrid"></div>
+  </section>
+
+  <section class="new-releases-section" id="new-releases">
+    <h2 class="section-title"><span class="neon-text">New</span> Releases</h2>
+    <div class="carousel-wrapper">
+      <button class="scroll-btn scroll-left" id="scrollLeft">&#10094;</button>
+      <div class="new-releases-grid" id="newReleasesGrid"></div>
+      <button class="scroll-btn scroll-right" id="scrollRight">&#10095;</button>
+    </div>
+  </section>
+
+  <section class="authors-section" id="authors">
+    <h2 class="section-title">Famous <span class="neon-text">Authors</span> by Genre</h2>
+    <div class="authors-grid" id="authorsGrid"></div>
+  </section>
+
+  <section class="featured-section" id="featured">
+    <h2 class="section-title">Book of the <span class="neon-text">Week</span></h2>
+    <div class="featured-card" id="featuredCard"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="brand-icon">&#x2730;</span>
+        <span class="brand-text">StoryVerse</span>
+        <p>Where stories come alive</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#home">Home</a>
+        <a href="#genres">Genres</a>
+        <a href="#books">Books</a>
+        <a href="#new-releases">New Releases</a>
+      </div>
+      <div class="footer-links">
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" class="social-icon">f</a>
+          <a href="#" class="social-icon">t</a>
+          <a href="#" class="social-icon">in</a>
+          <a href="#" class="social-icon">ig</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 StoryVerse. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="readingModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalBookTitle"></h3>
+        <span class="modal-close" id="modalClose">&times;</span>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const books = [
+      { id: 1, title: "Harry Potter", author: "J.K. Rowling", genre: "fantasy", isbn: "059035342X", cover: "https://covers.openlibrary.org/b/isbn/059035342X-L.jpg", opening: "Mr. and Mrs. Dursley, of number four, Privet Drive, were proud to say that they were perfectly normal, thank you very much. They were the last people you'd expect to be involved in anything strange or mysterious, because they just didn't hold with such nonsense. Mr. Dursley was the director of a firm called Grunnings, which made drills. He was a big, beefy man with hardly any neck, although he did have a very large mustache. Mrs. Dursley was thin and blonde and had nearly twice the usual amount of neck, which came in very useful as she spent so much of her time craning over garden fences, spying on the neighbors. The Dursleys had a small son called Dudley and in their opinion there was no finer boy anywhere." },
+      { id: 2, title: "Sherlock Holmes", author: "Arthur Conan Doyle", genre: "mystery", isbn: "0141036869", cover: "https://covers.openlibrary.org/b/isbn/0141036869-L.jpg", opening: "Mr. Sherlock Holmes, who was usually very late in the mornings, save upon those not infrequent occasions when he was up all night, was seated at the breakfast table. I stood upon the hearth-rug and picked up the stick which our visitor had left behind him the night before. It was a fine, thick piece of wood, bulbous-headed, of the sort which is known as a 'Penang lawyer.' Just under the head was a broad silver band nearly an inch across. 'To James Mortimer, M.R.C.S., from his friends of the C.C.H.,' was engraved upon it, with the date '1884.' It was just such a stick as the old-fashioned family practitioner used to carry." },
+      { id: 3, title: "The Hobbit", author: "J.R.R. Tolkien", genre: "adventure", isbn: "054792822X", cover: "https://covers.openlibrary.org/b/isbn/054792822X-L.jpg", opening: "In a hole in the ground there lived a hobbit. Not a nasty, dirty, wet hole, filled with the ends of worms and an oozy smell, nor yet a dry, bare, sandy hole with nothing in it to sit down on or to eat: it was a hobbit-hole, and that means comfort. It had a perfectly round door like a porthole, painted green, with a shiny yellow brass knob in the exact middle. The door opened on to a tube-shaped hall like a tunnel: a very comfortable tunnel without smoke, with panelled walls, and floors tiled and carpeted, provided with polished chairs, and lots and lots of pegs for hats and coats - the hobbit was fond of visitors." },
+      { id: 4, title: "Dune", author: "Frank Herbert", genre: "sci-fi", isbn: "0441172717", cover: "https://covers.openlibrary.org/b/isbn/0441172717-L.jpg", opening: "A beginning is the time for taking the most delicate care that the balances are correct. This every sister of the Bene Gesserit knows. To begin your study of the life of Muad'Dib, then, take care that you first place him in his time: born in the 57th year of the Padishah Emperor, Shaddam IV. And take the most special care that you locate Muad'Dib in his place: the planet Arrakis. Do not be deceived by the fact that he was born on Caladan and lived his first fifteen years there. Arrakis, the planet known as Dune, is forever his place." },
+      { id: 5, title: "Pride and Prejudice", author: "Jane Austen", genre: "romance", isbn: "0141439513", cover: "https://covers.openlibrary.org/b/isbn/0141439513-L.jpg", opening: "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered the rightful property of some one or other of their daughters. 'My dear Mr. Bennet,' said his lady to him one day, 'have you heard that Netherfield Park is let at last?' Mr. Bennet replied that he had not." },
+      { id: 6, title: "The Shining", author: "Stephen King", genre: "horror", isbn: "9780345806789", cover: "https://covers.openlibrary.org/b/isbn/9780345806789-L.jpg", opening: "Jack Torrance thought: Officious little prick. The man who had just admitted him to the office of the Overlook Hotel stood behind the desk, sifting through a massive stack of application forms. As each sheet was searched, it was placed on a pile that was growing with neat, deadly precision. The man was Ullman, and Jack had disliked him at once. He was a small, neat man with a small, neat mustache and small, neat glasses that were perched on his small, neat nose. He was wearing a three-piece suit and a tie, and Jack could not imagine him out of them." },
+      { id: 7, title: "Gone Girl", author: "Gillian Flynn", genre: "thriller", isbn: "9780307588388", cover: "https://covers.openlibrary.org/b/isbn/9780307588388-L.jpg", opening: "When I think of my wife, I always think of her head. The shape of it, to begin with. The very first time I saw her, it was the back of the head I saw, and there was something lovely about it, the angles of it. Like a shiny, hard corn kernel or a riverbed fossil. She had what the Victorians would call a finely shaped head. You could imagine the skull quite easily. I think about it when I picture her; I think of her head, disconnected from the body, as if that is the most disturbing image, like something from a Mesopotamian tomb." },
+      { id: 8, title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "classics", isbn: "0743273567", cover: "https://covers.openlibrary.org/b/isbn/0743273567-L.jpg", opening: "In my younger and more vulnerable years my father gave me some advice that I've been turning over in my mind ever since. 'Whenever you feel like criticizing any one,' he told me, 'just remember that all the people in this world haven't had the advantages that you've had.' He didn't say any more but we've always been unusually communicative in a reserved way, and I understood that he meant a great deal more than that. In consequence I'm inclined to reserve all judgments, a habit that has opened up many curious natures to me." },
+      { id: 9, title: "Alice in Wonderland", author: "Lewis Carroll", genre: "fantasy", isbn: "0486275434", cover: "https://covers.openlibrary.org/b/isbn/0486275434-L.jpg", opening: "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, 'and what is the use of a book,' thought Alice 'without pictures or conversations?' So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her." },
+      { id: 10, title: "Murder on the Orient Express", author: "Agatha Christie", genre: "mystery", isbn: "0062073508", cover: "https://covers.openlibrary.org/b/isbn/0062073508-L.jpg", opening: "It was five o'clock in the morning on a winter's morning in Syria. Alongside the platform at Aleppo stood the train grandly designated in railway guides as the Taurus Express. It consisted of a kitchen and dining-car, a sleeping-car and two local coaches. Punctually at five minutes to eight the sleeping-car conductor, who had been waiting on the platform, waved his hand, blew a whistle, and the train started off on the long journey to Istanbul, five hundred miles away." },
+      { id: 11, title: "Treasure Island", author: "Robert L. Stevenson", genre: "adventure", isbn: "048647559X", cover: "https://covers.openlibrary.org/b/isbn/048647559X-L.jpg", opening: "Squire Trelawney, Dr. Livesey, and the rest of these gentlemen having asked me to write down the whole particulars about Treasure Island, from the beginning to the end, keeping nothing back but the bearings of the island, and that only because there is still treasure not yet lifted, I take up my pen in the year of grace 17__ and go back to the time when my father kept the Admiral Benbow inn and the brown old seaman with the sabre cut first took up his lodging under our roof." },
+      { id: 12, title: "Fahrenheit 451", author: "Ray Bradbury", genre: "sci-fi", isbn: "1451673310", cover: "https://covers.openlibrary.org/b/isbn/1451673310-L.jpg", opening: "It was a pleasure to burn. It was a special pleasure to see things eaten, to see things blackened and changed. With the brass nozzle in his fists, with this great python spitting its venomous kerosene upon the world, the blood pounded in his head, and his hands were the hands of some amazing conductor playing all the symphonies of blazing and burning to bring down the tatters and charcoal ruins of history. He wanted above all, like the old joke, to shove a marshmallow on a stick in the furnace, that would be a dish for a king." }
+    ];
+
+    const newReleases = [
+      { id: 13, title: "The Wind Knows My Name", author: "Isabel Allende", genre: "romance", isbn: "0063032546", cover: "https://covers.openlibrary.org/b/isbn/0063032546-L.jpg" },
+      { id: 14, title: "The House in the Cerulean Sea", author: "T.J. Klune", genre: "fantasy", isbn: "9781250217318", cover: "https://covers.openlibrary.org/b/isbn/9781250217318-L.jpg" },
+      { id: 15, title: "Project Hail Mary", author: "Andy Weir", genre: "sci-fi", isbn: "0593135202", cover: "https://covers.openlibrary.org/b/isbn/0593135202-L.jpg" },
+      { id: 16, title: "The Maid", author: "Nita Prose", genre: "mystery", isbn: "0593356152", cover: "https://covers.openlibrary.org/b/isbn/0593356152-L.jpg" },
+      { id: 17, title: "Verity", author: "Colleen Hoover", genre: "thriller", isbn: "1538724731", cover: "https://covers.openlibrary.org/b/isbn/1538724731-L.jpg" },
+      { id: 18, title: "The Last House on Needless Street", author: "Catriona Ward", genre: "horror", isbn: "OL28322357M", cover: "https://covers.openlibrary.org/b/olid/OL28322357M-L.jpg" },
+      { id: 19, title: "Tomorrow and Tomorrow and Tomorrow", author: "Gabrielle Zevin", genre: "romance", isbn: "9780593321201", cover: "https://covers.openlibrary.org/b/isbn/9780593321201-L.jpg" },
+      { id: 20, title: "The Covenant of Water", author: "Abraham Verghese", genre: "classics", isbn: "0802162177", cover: "https://covers.openlibrary.org/b/isbn/0802162177-L.jpg" }
+    ];
+
+    const authorsByGenre = [
+      { genre: "Fantasy", authors: ["J.K. Rowling", "J.R.R. Tolkien", "George R.R. Martin", "Brandon Sanderson", "Patrick Rothfuss"], color: "#00fff7" },
+      { genre: "Mystery", authors: ["Agatha Christie", "Arthur Conan Doyle", "Gillian Flynn", "Raymond Chandler", "Tana French"], color: "#ff00ff" },
+      { genre: "Adventure", authors: ["Robert L. Stevenson", "J.R.R. Tolkien", "Jules Verne", "H. Rider Haggard", "Michael Crichton"], color: "#39ff14" },
+      { genre: "Sci-Fi", authors: ["Frank Herbert", "Isaac Asimov", "Arthur C. Clarke", "Philip K. Dick", "Ursula K. Le Guin"], color: "#ffe600" },
+      { genre: "Romance", authors: ["Jane Austen", "Colleen Hoover", "Nora Roberts", "Emily Henry", "Nicholas Sparks"], color: "#ff6b6b" },
+      { genre: "Horror", authors: ["Stephen King", "H.P. Lovecraft", "Shirley Jackson", "Edgar Allan Poe", "Clive Barker"], color: "#bf00ff" },
+      { genre: "Thriller", authors: ["Gillian Flynn", "Paula Hawkins", "Ruth Ware", "Lee Child", "Stieg Larsson"], color: "#ff8c00" },
+      { genre: "Classics", authors: ["Jane Austen", "Charles Dickens", "F. Scott Fitzgerald", "Leo Tolstoy", "Mark Twain"], color: "#00ff88" }
+    ];
+
+    const featuredBook = {
+      title: "The Lord of the Rings",
+      author: "J.R.R. Tolkien",
+      genre: "Epic Fantasy",
+      isbn: "0544003411",
+      cover: "https://covers.openlibrary.org/b/isbn/0544003411-L.jpg",
+      desc: "An epic tale of adventure, friendship, and the ultimate battle between good and evil in the magical world of Middle-earth. One Ring to rule them all, One Ring to find them, One Ring to bring them all and in the darkness bind them.",
+      opening: "When Mr. Bilbo Baggins of Bag End announced that he would shortly be celebrating his eleventy-first birthday with a party of special magnificence, there was much talk and excitement in Hobbiton. Bilbo was very rich and very peculiar, and had been the wonder of the Shire for sixty years, ever since his remarkable disappearance and unexpected return. The riches he had brought back from his travels had now become a local legend, and it was popularly believed, whatever the old folk might say, that the Hill at Bag End was full of tunnels stuffed with treasure."
+    };
+
+    let currentGenre = 'all';
+    let allBooks = [];
+
+    function renderBookCard(book, isNewRelease = false) {
+      const card = document.createElement('div');
+      card.className = 'book-card';
+      card.dataset.genre = book.genre;
+      card.dataset.title = book.title.toLowerCase();
+      card.dataset.author = book.author.toLowerCase();
+      const glow = getGenreColor(book.genre);
+      card.style.setProperty('--card-glow', glow);
+      card.innerHTML = `
+        <div class="book-cover">
+          <img src="${book.cover}" alt="${book.title}" loading="lazy" onerror="this.src='https://picsum.photos/seed/${book.title.replace(/\s+/g,'')}/300/400'">
+          <div class="book-overlay">
+            <span class="book-genre">${book.genre}</span>
+            <button class="read-btn" data-id="${book.id}" data-isnew="${isNewRelease}">&#x25B6; Read Now</button>
+          </div>
+        </div>
+        <h3 class="book-title">${book.title}</h3>
+        <p class="book-author">${book.author}</p>
+      `;
+      return card;
+    }
+
+    function getGenreColor(genre) {
+      const map = {
+        fantasy: '#00fff7', mystery: '#ff00ff', adventure: '#39ff14',
+        'sci-fi': '#ffe600', romance: '#ff6b6b', horror: '#bf00ff',
+        thriller: '#ff8c00', classics: '#00ff88', 'epic fantasy': '#00fff7'
+      };
+      return map[genre.toLowerCase()] || '#00fff7';
+    }
+
+    function renderBooks(genre = 'all', searchTerm = '') {
+      const grid = document.getElementById('booksGrid');
+      grid.innerHTML = '';
+      let filtered = [...books];
+      if (genre !== 'all') filtered = filtered.filter(b => b.genre === genre);
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        filtered = filtered.filter(b =>
+          b.title.toLowerCase().includes(term) ||
+          b.author.toLowerCase().includes(term) ||
+          b.genre.toLowerCase().includes(term)
+        );
+      }
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="no-results">No books found. Try a different search.</div>';
+        return;
+      }
+      filtered.forEach(b => grid.appendChild(renderBookCard(b, false)));
+      allBooks = filtered;
+    }
+
+    function renderNewReleases() {
+      const grid = document.getElementById('newReleasesGrid');
+      grid.innerHTML = '';
+      newReleases.forEach(b => grid.appendChild(renderBookCard(b, true)));
+    }
+
+    function renderAuthors() {
+      const grid = document.getElementById('authorsGrid');
+      grid.innerHTML = '';
+      authorsByGenre.forEach(g => {
+        const card = document.createElement('div');
+        card.className = 'author-card';
+        card.style.setProperty('--author-color', g.color);
+        card.innerHTML = `
+          <h3 class="author-genre-title" style="color:${g.color}">${g.genre}</h3>
+          <ul class="author-list">
+            ${g.authors.map(a => `<li style="--item-color:${g.color}">${a}</li>`).join('')}
+          </ul>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderFeatured() {
+      const card = document.getElementById('featuredCard');
+      const c = getGenreColor(featuredBook.genre);
+      card.style.setProperty('--card-glow', c);
+      card.innerHTML = `
+        <div class="featured-cover">
+          <img src="${featuredBook.cover}" alt="${featuredBook.title}" onerror="this.src='https://picsum.photos/seed/lotr/400/500'">
+        </div>
+        <div class="featured-info">
+          <span class="featured-badge">&#x2605; Featured</span>
+          <h3>${featuredBook.title}</h3>
+          <p class="featured-author">${featuredBook.author}</p>
+          <span class="featured-genre" style="border-color:${c};color:${c}">${featuredBook.genre}</span>
+          <p class="featured-desc">${featuredBook.desc}</p>
+          <button class="read-btn featured-btn" style="border-color:${c};color:${c}" data-featured="true">&#x25B6; Start Reading</button>
+        </div>
+      `;
+    }
+
+    function getOpeningText(bookId) {
+      const all = [...books, ...newReleases];
+      const found = all.find(b => b.id == bookId);
+      if (found && found.opening) return { title: found.title, text: found.opening };
+      if (bookId === 'featured') return { title: featuredBook.title, text: featuredBook.opening };
+      return null;
+    }
+
+    function openModal(bookId) {
+      const data = getOpeningText(bookId);
+      if (!data) return;
+      document.getElementById('modalBookTitle').textContent = data.title;
+      const body = document.getElementById('modalBody');
+      body.innerHTML = '';
+      const lines = data.text.match(/[^.!?]+[.!?]+/g) || [data.text];
+      lines.forEach(line => {
+        const p = document.createElement('p');
+        p.textContent = line.trim();
+        body.appendChild(p);
+      });
+      document.getElementById('readingModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('modalClose').addEventListener('click', () => {
+      document.getElementById('readingModal').classList.remove('active');
+      document.body.style.overflow = '';
+    });
+
+    document.getElementById('readingModal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        document.getElementById('readingModal').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('readingModal').classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.read-btn');
+      if (btn) {
+        const id = btn.dataset.featured === 'true' ? 'featured' : btn.dataset.id;
+        openModal(id);
+      }
+    });
+
+    document.getElementById('genreTags').addEventListener('click', (e) => {
+      const tag = e.target.closest('.genre-tag');
+      if (!tag) return;
+      currentGenre = tag.dataset.genre;
+      document.querySelectorAll('.genre-tag').forEach(t => t.classList.remove('active'));
+      tag.classList.add('active');
+      const searchVal = document.getElementById('searchInput').value;
+      renderBooks(currentGenre, searchVal);
+    });
+
+    function doSearch() {
+      const term = document.getElementById('searchInput').value;
+      renderBooks(currentGenre, term);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', doSearch);
+    document.getElementById('searchBtn').addEventListener('click', doSearch);
+
+    const carousel = document.getElementById('newReleasesGrid');
+    document.getElementById('scrollLeft').addEventListener('click', () => {
+      carousel.scrollBy({ left: -260, behavior: 'smooth' });
+    });
+    document.getElementById('scrollRight').addEventListener('click', () => {
+      carousel.scrollBy({ left: 260, behavior: 'smooth' });
+    });
+    carousel.addEventListener('wheel', (e) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        carousel.scrollBy({ left: e.deltaY * 2, behavior: 'auto' });
+      }
+    }, { passive: false });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section[id]');
+      let current = '';
+      sections.forEach(s => {
+        const top = s.offsetTop - 150;
+        if (window.scrollY >= top) current = s.id;
+      });
+      document.querySelectorAll('.nav-links a').forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+      });
+    });
+
+    document.querySelector('.genre-tag[data-genre="all"]').classList.add('active');
+    renderBooks();
+    renderNewReleases();
+    renderAuthors();
+    renderFeatured();
+  </script>
+
+</body>
+</html>
